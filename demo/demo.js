@@ -9,16 +9,13 @@ $('modell').textContent=D.modell;$('ustname').textContent=`Umsatzsteuer ${D.ust_
 const preise=Object.fromEntries(Object.entries(D.artikel).map(([k,a])=>[k,Math.round(a.preis*100)]));
 let nr=0,lauf=0,gezeigt=0;
 
-/* Klang wie auf der Startseite: Hicaz, aus bis zum Klick */
 let ton=null;const HICAZ=[0,1,4,5,7,8,10,12,13,16,17,19];
 function klang(stufe,laut=.08){if(!ton||ton.state!=='running')return;const t=ton.currentTime,f=293.66*2**(HICAZ[stufe%12]/12);
   for(const [m,v] of [[1,1],[2.76,.35]]){const o=ton.createOscillator(),a=ton.createGain();o.frequency.value=f*m;a.gain.setValueAtTime(laut*v,t);a.gain.exponentialRampToValueAtTime(.0001,t+.8/m);o.connect(a).connect(ton.destination);o.start(t);o.stop(t+1)}}
 $('ton').onclick=async()=>{const an=$('ton').getAttribute('aria-pressed')!=='true';$('ton').setAttribute('aria-pressed',an);if(an){ton=ton||new AudioContext();await ton.resume();klang(0);setTimeout(()=>klang(4),120)}else ton?.suspend()};
 
-/* Auswahl */
 D.beispiele.forEach((b,i)=>{const k=neu('button',b.titel);k.type='button';k.style.setProperty('--farbe',FARBEN[i%4]);k.onclick=()=>{waehle(i);$('buehne').scrollIntoView({behavior:ruhig?'auto':'smooth'})};$('stapel').append(k)});
 
-/* Fundstellen als <mark> in den Text setzen */
 function setzeText(text,stellen){
   const z=$('text'),wo=new Array(text.length).fill(-1);
   stellen.forEach((s,n)=>{const m=new RegExp(s.text.trim().split(/\s+/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+')).exec(text);if(m)for(let i=m.index;i<m.index+m[0].length;i++)if(wo[i]<0)wo[i]=n});
@@ -36,7 +33,6 @@ function waehle(i){
   $('wartetext').textContent='Hier entsteht gleich das Angebot.';
 }
 
-/* Ablauf */
 async function zeig(){
   const ich=++lauf,b=D.beispiele[nr],e=b.ergebnis,weiter=()=>ich===lauf;
   $('los').disabled=true;const marken=[...$('text').querySelectorAll('mark')],brief=$('brief'),strahl=$('strahl');
@@ -99,7 +95,6 @@ function notizen(){
 }
 function offen(){$('bogen').classList.remove('ok');$('stand').textContent='Entwurf';$('frei').hidden=false;$('druck').hidden=true;$('melde').textContent=''}
 
-/* Kachelwelle bei der Freigabe */
 function kachel(px){const c=document.createElement('canvas');c.width=c.height=px;const g=c.getContext('2d');g.scale(px,px);
   const kreis=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()},blatt=(w,d,l,b,f)=>{g.save();g.translate(1,1);g.rotate(w*Math.PI/180);g.fillStyle=f;g.beginPath();g.moveTo(d-l,0);g.quadraticCurveTo(d,-b*2,d+l,0);g.quadraticCurveTo(d,b*2,d-l,0);g.fill();g.restore()};
   g.fillStyle='#fff';g.fillRect(0,0,1,1);kreis(1,1,.95,'#1E3FA4');kreis(1,1,.85,'#fff');for(const w of [180,225,270]){blatt(w,.52,.31,.125,'#1E3FA4');blatt(w,.52,.2,.055,'#fff')}for(const w of [202.5,247.5])blatt(w,.6,.2,.075,'#C6402F');

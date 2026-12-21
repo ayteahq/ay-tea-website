@@ -1,5 +1,3 @@
-"""Erzeugt index.html, en/index.html und tr/index.html aus texte.json.
-Aufruf im Projektordner: python _quelle/bauen.py"""
 import json,html,os,re
 T=json.load(open("_quelle/texte.json",encoding="utf-8")); B="https://ay-tea.de"
 NAME=dict(de="Deutsch",tr="Türkçe",en="English",fr="Français",it="Italiano",es="Español",pt="Português")
@@ -22,7 +20,6 @@ def seite(l):
     fq="".join(f'<details><summary>{e(f"faq{i}_q")}</summary><p>{e(f"faq{i}_a")}</p></details>' for i in range(2,7) if f"faq{i}_q" in t)
     vl="".join(f'<li><a href="https://www.etsy.com/listing/{n}" rel="noopener">{E(s)}<span>Etsy</span></a></li>' for n,s in zip(ETSY,t["s"]))
     vl+=f'<li><a href="https://www.etsy.com/shop/AYTEAvorlagen" rel="noopener">{e("shop_etsy_all")}<span>Etsy</span></a></li><li><a href="https://aytea.gumroad.com" rel="noopener">{e("shop_gum")}<span>Gumroad</span></a></li><li><a href="https://www.fiverr.com/ayteahq/erstelle-oder-passe-deine-excel-und-google-sheets-vorlage-an" rel="noopener">{e("shop_fiverr")}<span>Fiverr</span></a></li>'
-    # Die Demo gibt es bisher nur auf Deutsch
     demo='<a class="leise" href="/demo/">Demo selbst ausprobieren</a>' if l=="de" else f'<a class="leise" href="#beispiel">{e("cta2")}</a>'
     probe=' <a href="/demo/">Selbst ausprobieren</a>' if l=="de" else ""
     farben="".join(f'<button type="button" data-f="{c}" style="background:{c}" aria-label="{E(t["a_farbe"])} {i}" aria-pressed="{"true" if i==1 else "false"}"></button>' for i,c in enumerate(("#1E3FA4","#17A398","#C6402F","#E8A33D","#101a3a","#ffffff"),1))

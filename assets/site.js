@@ -3,7 +3,6 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),teil=(p,a,b)=>klemm((p-a)/(b-a)),weich=x=>1-Math.pow(1-x,3);
 
-/* Eine Kachel ist ein Viertel-Medaillon. Vier davon, richtig gedreht, ergeben eine Blüte. */
 function kachel(px,f){
   const c=document.createElement('canvas');c.width=c.height=px;const g=c.getContext('2d');g.scale(px,px);
   const kreis=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
@@ -22,7 +21,6 @@ const TAG={g:'#ffffff',a:'#1E3FA4',t:'#17A398',r:'#C6402F',f:'#cdd3dc'},MOND={g:
 const NACHT={g:'#16204a',a:'#5f7fe0',t:'#17A398',r:'#C6402F',f:'#0b1230'},NMOND={g:'#F3D58A',a:'#101a3a',t:'#17A398',r:'#C6402F',f:'#c9a654'};
 root.style.setProperty('--kachel',`url(${kachel(208,TAG).toDataURL()})`);
 
-/* Klang: Hicaz, eine Tonleiter der türkischen Musik. Aus, bis jemand den Ton einschaltet. */
 let ton=null,letzter=0;const HICAZ=[0,1,4,5,7,8,10,12,13,16,17,19];
 function klang(x,laut=.09){
   if(!ton||ton.state!=='running'||ton.currentTime-letzter<.045)return;const t=letzter=ton.currentTime;
@@ -117,7 +115,6 @@ class Wand{
 const waende=[new Wand($('#wand'),true),new Wand($('#wand2'),false)];
 document.addEventListener('visibilitychange',()=>waende.forEach(w=>w.los()));
 
-/* Beispiel: markierte Angaben fliegen aus der E-Mail ins Angebot */
 const str=$('.strecke'),bue=$('.buehne'),mail=$('.mail'),bl=$('.blatt'),frei=$('#frei'),status=$('.warten');
 const marken=$$('mark').sort((a,b)=>a.dataset.i-b.dataset.i),felder=$$('dd[data-i]');
 const boten=marken.map(m=>{const b=document.createElement('span');b.className='bote';b.setAttribute('aria-hidden','true');b.textContent=m.textContent;bue.append(b);return b});
@@ -125,7 +122,6 @@ const lauf=$$('.lauf'),quer=$('.quer'),schiene=$('.schiene');let querWeg=0;
 function masse(){
   const hoch=!ruhig&&innerHeight>=560,breit=hoch&&innerWidth>760;
   str.classList.toggle('fahrt',hoch);
-  /* Passt das Beispiel nicht auf den Bildschirm, bleibt es ein normaler Abschnitt */
   if(hoch&&$('.buehne h2').offsetTop<62)str.classList.remove('fahrt');
   quer.classList.toggle('fahrt',breit);schiene.style.transform='';
   querWeg=breit?Math.max(0,schiene.offsetWidth-root.clientWidth):0;
@@ -165,7 +161,6 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;r
 addEventListener('resize',masse);document.fonts.ready.then(masse);masse();
 frei.addEventListener('click',()=>{bl.classList.add('ok');status.textContent=status.dataset.fertig;frei.remove()});
 
-/* Versteckt: der Mond schaltet die Nacht an */
 const mond=$('#mond');
 mond.addEventListener('click',()=>{
   const um=()=>{mond.setAttribute('aria-pressed',root.classList.toggle('nacht'));waende.forEach(w=>w.farben())};
@@ -177,7 +172,6 @@ mond.addEventListener('click',()=>{
     {duration:850,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
 });
 
-/* Versteckt: „çay“, „tee“ oder „tea“ tippen */
 const tee=$('#tee'),fakten=JSON.parse($('#fakten').textContent);let n=Math.floor(Math.random()*fakten.length),wort='';
 const auf=()=>{if(tee.open)return;$('#fakt').textContent=fakten[n++%fakten.length];tee.showModal()};
 $('#tee-auf').addEventListener('click',auf);$('.taste',tee).addEventListener('click',()=>tee.close());
@@ -186,7 +180,6 @@ addEventListener('keydown',e=>{
   wort=(wort+e.key.toLowerCase()).slice(-3);
   if(['çay','cay','tee','tea'].includes(wort)){wort='';auf()}
 });
-/* Zeitrechner: eine Kachel je Stunde im Jahr */
 {
   const c=$('#stunden'),g=c.getContext('2d'),a=$('#r1'),b=$('#r2'),MAX=1150;let platz=330,ist=0,soll=0,lauft=0,bild,s,n,da=false;
   const zahl=x=>x.toLocaleString(root.lang);
@@ -201,7 +194,6 @@ addEventListener('keydown',e=>{
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){da=true;o.disconnect();rechne()}},{threshold:.25}).observe(c);
 }
 
-/* Atelier: ein Strich wird an der Diagonale gespiegelt, vier Drehungen machen daraus ein Muster */
 {
   const m=$('#malen'),g=m.getContext('2d'),w=$('#wand3'),h=w.getContext('2d'),N=640;let farbe='#1E3FA4',vor=null,plan=0;
   const satz=(px)=>{const c=document.createElement('canvas');c.width=c.height=px*2;const k=c.getContext('2d');for(let i=0;i<4;i++){k.save();k.translate(px,px);k.rotate(i*Math.PI/2);k.drawImage(m,-px,-px,px+.5,px+.5);k.restore()}return c};

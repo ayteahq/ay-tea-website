@@ -28,7 +28,6 @@ ul,ol{list-style:none;padding:0}
 .leise{font-weight:600}
 .fein{font-size:.9rem;color:var(--leise)}
 
-/* Kopfzeile */
 .kopf{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;height:60px;padding-inline:var(--rand);background:var(--grund);border-bottom:1px solid var(--linie)}
 .marke{display:flex;align-items:center;gap:4px;font:900 1.25rem Archivo,sans-serif;margin-right:auto}
 .marke a{text-decoration:none;white-space:nowrap}
@@ -49,7 +48,6 @@ ul,ol{list-style:none;padding:0}
 #ton i::after{content:"";position:absolute;inset:1px auto 1px 1px;width:8px;background:currentColor;transition:transform .2s}
 #ton[aria-pressed=true] i{background:var(--tuerkis)}#ton[aria-pressed=true] i::after{transform:translateX(12px)}
 
-/* Einstieg */
 .held{position:relative;height:100svh;min-height:600px;padding-top:60px;overflow:hidden}
 .held canvas,.ende canvas{position:absolute;inset:0;width:100%;height:100%}
 .held canvas{z-index:1;pointer-events:none}
@@ -59,7 +57,6 @@ h1{font-size:clamp(2.5rem,4.7vw,5.6rem);line-height:.97;hyphens:manual}
 .held-text p{font-size:clamp(1.05rem,1.4vw,1.35rem);max-width:32ch;line-height:1.45;text-wrap:balance}
 .tasten{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
 
-/* Beispiel */
 .strecke{border-top:1px solid var(--linie)}
 .buehne{position:relative;padding:90px var(--rand) 40px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,44px);overflow:hidden}
 .js .strecke.fahrt{height:340vh}
@@ -83,14 +80,12 @@ dd{font-weight:600;text-align:right;transition:opacity .15s}
 @keyframes stempel{from{transform:scale(2.4) rotate(-9deg);opacity:0}}
 .bote{position:absolute;left:0;top:0;z-index:3;background:var(--tuerkis);color:#08142e;font-weight:600;padding:.15em .5em;pointer-events:none;white-space:nowrap;visibility:hidden}
 
-/* Laufende Wörter */
 .abgeben{padding:clamp(80px,14vh,150px) 0;overflow:hidden;background:var(--rot);color:#fff}
 .abgeben h2{padding-inline:var(--rand);margin-bottom:.7em}
 .lauf{display:flex;gap:.55em;width:max-content;font:900 clamp(2.8rem,9vw,8.5rem)/1.2 Archivo,sans-serif;letter-spacing:-.035em;white-space:nowrap;will-change:transform}
 .lauf span{text-decoration:line-through;text-decoration-thickness:.07em}
 .lauf span:nth-child(even){color:#101a3a}
 
-/* Pakete */
 .quer{background:var(--kobalt);color:#fff}
 .quer-halt{padding:90px 0 40px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,44px)}
 .js .quer.fahrt .quer-halt{position:sticky;top:0;height:100svh}
@@ -109,7 +104,6 @@ dd{font-weight:600;text-align:right;transition:opacity .15s}
 .paket ul li+li{margin-top:6px}
 .satz{padding-block:34px;max-width:calc(80ch + var(--rand)*2)}
 
-/* Zeitrechner */
 .rechner{display:grid;grid-template-columns:5fr 7fr;gap:30px clamp(30px,6vw,100px);align-items:center;padding-block:clamp(70px,12vh,130px)}
 .rechner h2{margin-bottom:34px}
 .rechner label{display:block;margin-bottom:22px}
@@ -121,7 +115,6 @@ input[type=range]{width:100%;height:32px;accent-color:var(--akzent)}
 .rechner .fein{margin-top:18px;max-width:48ch}
 #stunden{width:100%;height:min(68vh,620px)}
 
-/* Atelier */
 .atelier{position:relative;overflow:hidden;padding:clamp(40px,8vh,90px) var(--rand);min-height:100svh;display:flex;align-items:center}
 .atelier #wand3{position:absolute;inset:0;width:100%;height:100%}
 .atelier-tisch{position:relative;background:var(--grund);padding:clamp(20px,3vw,40px);width:min(100%,440px)}
@@ -132,7 +125,6 @@ input[type=range]{width:100%;height:32px;accent-color:var(--akzent)}
 .farben [aria-pressed=true]{outline:3px solid var(--text);outline-offset:2px}
 .schlicht{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:.2em}
 
-/* Rest */
 .ueber,.fragen,.vorlagen{display:grid;grid-template-columns:5fr 7fr;gap:30px clamp(30px,7vw,120px);padding-block:clamp(70px,13vh,140px)}
 .ueber .gross{font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.4;margin-bottom:1.2em}
 .ueber p{max-width:46ch}
@@ -162,7 +154,6 @@ summary::-webkit-details-marker{display:none}
 .ende-fuss{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:18px var(--rand);border-top:1px solid var(--linie)}
 .ende-fuss button{background:none;border:0;padding:8px 0;margin-left:auto;text-decoration:underline;text-underline-offset:.2em}
 
-/* Versteckt: Tee */
 #tee{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:none;color:#fff;overflow:hidden}
 #tee::backdrop{background:#101a3acc}
 .flut{position:absolute;inset:0;background:#8f2a14;animation:flut 1.5s cubic-bezier(.3,.7,.2,1) both}
