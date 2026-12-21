@@ -7,7 +7,7 @@ PF={x:"/" if x=="de" else f"/{x}/" for x in NAME}; E=html.escape
 ETSY=["4609570204","4609561457","4609562117","4609583680","4609299180","4609279325"]
 MAIL="mailto:info@ay-tea.de?subject=AY-TEA"
 def trenn(s):
-    for a,b in (("Digitalisierungsprojekt","Digitalisierungs&shy;projekt"),("Unternehmensprofil","Unternehmens&shy;profil"),("Automatisierungs-Check","Automati&shy;sierungs-Check"),("Digitalisation","Digitali&shy;sation")): s=s.replace(a,b)
+    for a in ("Digitalisierungs|projekt","Unternehmens|profil","Automati|sierung","utomati|sation","utoma|zione","utomati|zación","utomati|zação","igitali|sation","igita|lizzazione","igitali|zación","igitali|zação","établis|sement","Assess|ment","assess|ment","companha|mento"): s=s.replace(a.replace("|",""),a.replace("|","&shy;"))
     return s
 def seite(l):
     t=T[l]; e=lambda k:E(t[k],quote=False)

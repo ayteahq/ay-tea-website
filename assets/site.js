@@ -125,6 +125,8 @@ const lauf=$$('.lauf'),quer=$('.quer'),schiene=$('.schiene');let querWeg=0;
 function masse(){
   const hoch=!ruhig&&innerHeight>=560,breit=hoch&&innerWidth>760;
   str.classList.toggle('fahrt',hoch);
+  /* Passt das Beispiel nicht auf den Bildschirm, bleibt es ein normaler Abschnitt */
+  if(hoch&&$('.buehne h2').offsetTop<62)str.classList.remove('fahrt');
   quer.classList.toggle('fahrt',breit);schiene.style.transform='';
   querWeg=breit?Math.max(0,schiene.offsetWidth-root.clientWidth):0;
   quer.style.height=breit?innerHeight+querWeg+'px':'';
@@ -147,7 +149,7 @@ function roll(){
       if(q>0&&q<1){
         const a=m.getBoundingClientRect(),z=f.getBoundingClientRect(),k=q*q*(3-2*q),bogen=Math.sin(q*Math.PI);
         const x=a.left+(z.right-b.offsetWidth-a.left)*k-o.left,y=a.top+(z.top-a.top)*k-o.top-bogen*innerHeight*.13;
-        b.style.visibility='visible';b.style.transform=`translate(${x}px,${y}px) rotate(${bogen*-7}deg) scale(${1+bogen*.35})`;
+        b.style.visibility='visible';b.style.transform=`translate(${x}px,${y}px) rotate(${bogen*-7}deg) scale(${1+bogen*klemm(innerWidth*.8/b.offsetWidth-1,-.2,.35)})`;
       }else b.style.visibility='hidden';
     });
     frei.style.visibility=status.style.visibility=p>.8?'visible':'hidden';
