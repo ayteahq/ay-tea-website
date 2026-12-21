@@ -41,3 +41,17 @@
 
 @media(max-width:900px){.faecher{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ticket.notfall #tstufe{animation:none}}
+
+.stapel button.anruf{background:#101a3a;color:#fff}
+.stapel button.anruf::after{content:"Anruf";position:absolute;left:14px;top:12px;font:700 .72rem Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;z-index:1}
+.stapel button.anruf::before{background:var(--farbe);clip-path:none;height:38px}
+.stapel button.anruf[aria-pressed=true]{background:var(--kobalt)}
+.brief.telefon{background:#fbfaf5}
+.pegel{display:flex;align-items:center;gap:3px;height:56px;margin:4px 0 14px}
+.pegel i{flex:1;max-width:8px;height:calc(var(--h)*100%);background:var(--kobalt);border-radius:4px;opacity:.35;transform-origin:center}
+.pegel.laeuft i{opacity:1;animation:pegel .9s ease-in-out infinite alternate}
+.pegel.laeuft i:nth-child(3n){animation-duration:.6s}.pegel.laeuft i:nth-child(4n+1){animation-duration:1.15s}
+@keyframes pegel{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.hinweisanruf{color:#4c5675}
+.abschrift{display:block;min-height:6em}
+@media(prefers-reduced-motion:reduce){.pegel.laeuft i{animation:none}}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo: Der Posteingang einer Hausverwaltung sortiert sich selbst | AY-TEA</title>
-<meta name="description" content="Schadensmeldung, Kündigung, Rechnung mit falscher IBAN: Sieh zu, wie eine KI die Post einer Hausverwaltung liest, Notfälle erkennt und Entwürfe zur Freigabe vorbereitet.">
+<meta name="description" content="Schadensmeldung, Anruf auf dem Anrufbeantworter, Kündigung, Rechnung mit falscher IBAN: Sieh zu, wie eine KI E-Mails und Anrufe einer Hausverwaltung sortiert, Notfälle erkennt und Entwürfe zur Freigabe vorbereitet.">
 <link rel="canonical" href="https://ay-tea.de/posteingang/">
 <meta name="theme-color" content="#F7F8F4">
 <meta property="og:title" content="Der Posteingang sortiert sich selbst">
@@ -27,20 +27,20 @@
 </nav>
 <main>
 <header class="auftakt rand">
-  <h1>Zwölf <span style="white-space:nowrap">E-Mails</span> an eine Hausverwaltung. Keine landet im falschen Fach.</h1>
-  <p>Gasgeruch, tropfender Hahn, Kündigung, Rechnung mit neuer IBAN. Verwaltung, Häuser und Mieter sind erfunden. Gelesen hat eine echte KI.</p>
+  <h1>Zwölf <span style="white-space:nowrap">E-Mails</span>, vier Anrufe. Nichts landet im falschen Fach.</h1>
+  <p>Gasgeruch, Rohrbruch auf dem Anrufbeantworter, Kündigung, Rechnung mit neuer IBAN. Verwaltung, Häuser, Mieter und Stimmen sind erfunden. Gelesen und zugehört hat eine echte KI.</p>
 </header>
 <div class="stapel" role="group" aria-label="E-Mail auswählen" id="stapel"></div>
 <section class="tischplatte rand" id="buehne">
   <div class="spalte">
     <article class="brief" id="brief">
-      <header><span>Posteingang</span><strong id="betreff"></strong></header>
+      <header><span id="kanal">Posteingang</span><strong id="betreff"></strong></header>
       <div class="brieftext" id="text"></div>
       <i class="strahl" id="strahl" aria-hidden="true"></i>
       <b class="stempel" id="stempel" aria-hidden="true"></b>
     </article>
     <div class="legende" aria-hidden="true"><mark class="an">Kontakt</mark><mark class="an schaden">Mangel</mark><mark class="an hoch">dringend</mark><mark class="an notfall">Notfall, Betrug</mark></div>
-    <div class="tasten"><button type="button" class="taste" id="los">Sortieren lassen</button><button type="button" class="schlicht" id="weiter" hidden>Nächste E-Mail</button></div>
+    <div class="tasten"><button type="button" class="taste" id="los">Sortieren lassen</button><button type="button" class="schlicht" id="weiter" hidden>Nächste Nachricht</button></div>
     <p class="fein" id="dauer"></p>
   </div>
   <div class="spalte" id="rechts">
@@ -63,7 +63,7 @@
     <li><h3>Nur was belegt ist, zählt</h3><p>Jede Angabe muss wörtlich in der E-Mail stehen. Das Haus kommt aus dem Bestand, nicht aus der Fantasie der KI.</p></li>
     <li><h3>Raus geht nur Freigegebenes</h3><p>Antworten und Handwerkeraufträge sind Entwürfe. Bei neuer Bankverbindung oder Kündigung per Mail kommt eine Warnung.</p></li>
   </ul>
-  <p class="fein">Du siehst gespeicherte Ergebnisse eines echten Durchlaufs mit dem Modell <span id="modell">qwen3:4b</span> auf einem normalen Laptop, ohne Cloud. Die Antwort an Mieter entsteht in ihrer Sprache: Deutsch, Englisch oder Türkisch. <a href="https://github.com/ayteahq/posteingang-hausverwaltung" rel="noopener">Code ansehen</a> · <a href="/demo/">Zweite Demo: E-Mail wird Angebot</a></p>
+  <p class="fein">Du siehst gespeicherte Ergebnisse eines echten Durchlaufs mit dem Modell <span id="modell">qwen3:4b</span> und der Spracherkennung Whisper auf einem normalen Laptop, ohne Cloud. Anrufer erkennt das Programm an der Rufnummer. Die Stimmen der Anrufe sind computererzeugt. Die Antwort an Mieter entsteht in ihrer Sprache: Deutsch, Englisch oder Türkisch. <a href="https://github.com/ayteahq/posteingang-hausverwaltung" rel="noopener">Code ansehen</a> · <a href="/demo/">Zweite Demo: E-Mail wird Angebot</a></p>
 </section>
 <section class="schluss rand">
   <h2>Wie viele E-Mails sortiert ihr jeden Morgen von Hand?</h2>

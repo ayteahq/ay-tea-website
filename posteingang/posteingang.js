@@ -8,6 +8,8 @@ const STUFEN={normal:'Normal',hoch:'Dringend',notfall:'Notfall'};
 const FAECHER=[['Technik','#C6402F'],['Buchhaltung','#17A398'],['Vermietung','#E8A33D'],['WEG-Verwaltung','#9fb4f0'],['Objektbetreuung','#17A398'],['Ablage','#6b7591']];
 const RANG={notfall:1,betrug:2,hoch:3,schaden:4};
 const D=await(await fetch('/posteingang/daten.json')).json();
+const ALLE=[...D.beispiele.map(b=>({...b,kanal:'mail'})),...(D.anrufe||[]).map(a=>({titel:a.titel,text:a.ergebnis.text,sekunden:a.sekunden,ergebnis:a.ergebnis,datei:a.datei,kanal:'anruf'}))];
+let hoerer=null;
 $('modell').textContent=D.modell;
 let nr=0,lauf=0;const zaehler=Object.fromEntries(FAECHER.map(([n])=>[n,0]));
 
@@ -17,7 +19,7 @@ function klang(stufe,laut=.08){if(!ton||ton.state!=='running')return;const t=ton
 function rumms(){if(!ton||ton.state!=='running')return;const t=ton.currentTime,o=ton.createOscillator(),a=ton.createGain();o.type='triangle';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(48,t+.25);a.gain.setValueAtTime(.22,t);a.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(a).connect(ton.destination);o.start(t);o.stop(t+.35)}
 $('ton').onclick=async()=>{const an=$('ton').getAttribute('aria-pressed')!=='true';$('ton').setAttribute('aria-pressed',an);if(an){ton=ton||new AudioContext();await ton.resume();klang(0);setTimeout(()=>klang(4),120)}else ton?.suspend()};
 
-D.beispiele.forEach((b,i)=>{const k=neu('button',b.titel);k.type='button';k.style.setProperty('--farbe',FARBEN[i%4]);k.onclick=()=>{waehle(i);$('buehne').scrollIntoView({behavior:ruhig?'auto':'smooth'})};$('stapel').append(k)});
+ALLE.forEach((b,i)=>{const k=neu('button',b.kanal==='anruf'?b.titel.replace(/^Anruf: /,''):b.titel,b.kanal==='anruf'?'anruf':'');k.type='button';k.style.setProperty('--farbe',FARBEN[i%4]);k.onclick=()=>{waehle(i);$('buehne').scrollIntoView({behavior:ruhig?'auto':'smooth'})};$('stapel').append(k)});
 $('faecher').replaceChildren(...FAECHER.map(([n,f])=>{const x=neu('div',null,'fach');x.style.setProperty('--farbe',f);x.dataset.fach=n;x.append(neu('span',n.replace('Objektbetreuung','Objekt\u00adbetreuung').replace('Buchhaltung','Buch\u00adhaltung').replace('Vermietung','Ver\u00admietung')),neu('b','0'));return x}));
 
 function setzeText(text,stellen){
@@ -27,21 +29,25 @@ function setzeText(text,stellen){
   for(let i=0;i<text.length;){let j=i;while(j<text.length&&wo[j]===wo[i])j++;const t=text.slice(i,j);if(!wo[i])z.append(t);else{const m=neu('mark',t,RANG[wo[i]]?wo[i]:'');m.dataset.ziel=wo[i];z.append(m)}i=j}
 }
 function waehle(i){
-  lauf++;nr=i;const b=D.beispiele[i];
+  lauf++;nr=i;const b=ALLE[i];if(hoerer){hoerer.pause();hoerer=null}
   [...$('stapel').children].forEach((k,j)=>k.setAttribute('aria-pressed',j===i));
   document.querySelectorAll('.flugbrief').forEach(x=>x.remove());
   $('brief').getAnimations({subtree:true}).forEach(a=>a.cancel());
   $('stempel').className='stempel';$('stempel').textContent='';
   if(!ruhig)$('brief').animate([{transform:'translateX(-60px) rotate(-4deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.2,1)'});
-  $('betreff').textContent=b.titel;setzeText(b.text,b.ergebnis.stellen||[]);
+  $('betreff').textContent=b.titel;$('kanal').textContent=b.kanal==='anruf'?'Anrufbeantworter':'Posteingang';$('brief').classList.toggle('telefon',b.kanal==='anruf');
+  if(b.kanal==='anruf'){$('text').replaceChildren(b.text.split('\n')[0]+'\n\n',band(),neu('span',`Neue Nachricht, ${Math.round(b.ergebnis.woerter.at(-1).bis)} Sekunden. Klick unten, dann hört die KI zu.`,'hinweisanruf'))}else setzeText(b.text,b.ergebnis.stellen||[]);
+  $('los').textContent=b.kanal==='anruf'?'Anruf abhören lassen':'Sortieren lassen';
   $('bogen').hidden=$('weiter').hidden=true;$('wartet').hidden=$('los').hidden=false;$('los').disabled=false;$('dauer').textContent='';
   $('entwuerfe').replaceChildren();$('wartetext').textContent='Hier entsteht gleich das Ticket.';
   document.querySelectorAll('.fach').forEach(f=>f.classList.remove('ziel'));
 }
 
 async function zeig(){
-  const ich=++lauf,b=D.beispiele[nr],e=b.ergebnis,t=e.ticket,weiter=()=>ich===lauf;
-  $('los').disabled=true;const marken=[...$('text').querySelectorAll('mark')],brief=$('brief'),strahl=$('strahl');
+  const ich=++lauf,b=ALLE[nr],e=b.ergebnis,t=e.ticket,weiter=()=>ich===lauf;
+  $('los').disabled=true;
+  if(b.kanal==='anruf'){await hoeren(b,weiter);if(!weiter())return;setzeText(b.text,e.stellen||[])}
+  const marken=[...$('text').querySelectorAll('mark')],brief=$('brief'),strahl=$('strahl');
   if(!ruhig){
     const h=brief.offsetHeight,dauer=1500,start=performance.now();
     strahl.animate([{transform:'translateY(-90px)',opacity:1},{transform:`translateY(${h-60}px)`,opacity:1,offset:.95},{transform:`translateY(${h}px)`,opacity:0}],{duration:dauer});
@@ -71,13 +77,26 @@ async function zeig(){
   for(const k of ['hinweise','fragen']){const x=$(k);if(x.hidden)continue;x.style.visibility='';if(!ruhig)x.animate([{transform:'translateX(50px) rotate(2deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.2,1)'});klang(7);await warte(220);if(!weiter())return}
   entwuerfe(e,t);
 }
+function band(){const b=neu('span',null,'pegel');b.setAttribute('aria-hidden','true');for(let i=0;i<24;i++){const x=neu('i');x.style.setProperty('--h',(.25+Math.abs(Math.sin(i*1.7))*.75).toFixed(2));b.append(x)}return b}
+async function hoeren(b,weiter){
+  const z=$('text'),kopf=b.text.split('\n')[0]+'\n\n',w=b.ergebnis.woerter,schrift=neu('span',null,'abschrift'),pegel=z.querySelector('.pegel')||band();
+  z.replaceChildren(kopf,pegel,schrift);pegel.classList.add('laeuft');
+  const zeige=t=>{const n=w.filter(x=>x.von<=t).length;if(n!==schrift.dataset.n){schrift.dataset.n=n;schrift.textContent=w.slice(0,n).map(x=>x.wort).join(' ')}};
+  if(ruhig){zeige(1e9);pegel.classList.remove('laeuft');return}
+  hoerer=new Audio(`/posteingang/anrufe/${b.datei}.mp3`);
+  const ende=w.at(-1).bis+.4;let start=performance.now(),spielt=false;
+  hoerer.play().then(()=>{spielt=true}).catch(()=>{});
+  await new Promise(fertig=>{const s=()=>{if(!weiter()){fertig();return}const t=spielt&&hoerer&&!hoerer.paused?hoerer.currentTime:(performance.now()-start)/1000;zeige(t);if(t>=ende||(hoerer&&hoerer.ended))fertig();else requestAnimationFrame(s)};requestAnimationFrame(s)});
+  zeige(1e9);pegel.classList.remove('laeuft');await warte(350);
+}
 function lande(z){z.style.visibility='';if(!ruhig)z.animate([{transform:'rotateX(-90deg)',opacity:0},{transform:'rotateX(18deg)',opacity:1,offset:.7},{transform:'none'}],{duration:420,easing:'ease-out'})}
 
 function baue(e){
   const t=e.ticket,k=e.kontakt;
   $('wartet').hidden=true;$('bogen').hidden=false;$('bogen').className='bogen ticket '+t.stufe;
   $('tnummer').textContent=`Ticket ${t.nummer} · an ${t.an}`;$('tart').textContent=ARTEN[t.art];$('tstufe').textContent=STUFEN[t.stufe];
-  const zeilen=t.objekt||t.art==='schaden'?[['Haus',t.objekt,t.objekt_quelle&&`aus ${t.objekt_quelle}${t.objekt_art?', '+t.objekt_art:''}`]]:[];
+  const quelle=e.kanal==='anruf'&&t.objekt_quelle==='E-Mail'?'Anruf':t.objekt_quelle;
+  const zeilen=t.objekt||t.art==='schaden'?[['Haus',t.objekt,quelle&&`aus ${quelle}${t.objekt_art?', '+t.objekt_art:''}`]]:[];
   if(k.wohnung||t.art==='schaden')zeilen.push(['Wohnung',k.wohnung,t.bekannt&&k.wohnung&&!e.stellen.some(s=>s.ziel==='wohnung')?'aus Mieterliste':'']);
   zeilen.push(['Absender',k.name||t.absender,t.bekannt?`${t.rolle} laut Liste`:t.absender?'nicht in der Liste':'']);
   if(k.telefon)zeilen.push(['Telefon',k.telefon]);
@@ -122,6 +141,6 @@ function welle(x,y,mitte){return new Promise(fertig=>{
   requestAnimationFrame(bild)})}
 
 $('los').onclick=zeig;
-$('weiter').onclick=()=>{waehle((nr+1)%D.beispiele.length);$('stapel').children[nr].scrollIntoView({block:'nearest',inline:'center'});$('buehne').scrollIntoView({behavior:ruhig?'auto':'smooth'})};
+$('weiter').onclick=()=>{waehle((nr+1)%ALLE.length);$('stapel').children[nr].scrollIntoView({block:'nearest',inline:'center'});$('buehne').scrollIntoView({behavior:ruhig?'auto':'smooth'})};
 waehle(0);
 })();
