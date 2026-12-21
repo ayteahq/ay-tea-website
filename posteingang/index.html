@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Der Posteingang einer Hausverwaltung sortiert sich selbst | AY-TEA</title>
+<meta name="description" content="Schadensmeldung, Kündigung, Rechnung mit falscher IBAN: Sieh zu, wie eine KI die Post einer Hausverwaltung liest, Notfälle erkennt und Entwürfe zur Freigabe vorbereitet.">
+<link rel="canonical" href="https://ay-tea.de/posteingang/">
+<meta name="theme-color" content="#F7F8F4">
+<meta property="og:title" content="Der Posteingang sortiert sich selbst">
+<meta property="og:description" content="Zwölf E-Mails an eine Hausverwaltung. Sieh zu, in welchem Fach sie landen.">
+<meta property="og:url" content="https://ay-tea.de/posteingang/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ay-tea.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E3FA4'/%3E%3Cpath d='M42 46A19 19 0 1 1 42 18A15 15 0 1 0 42 46Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/demo/demo.css">
+<link rel="stylesheet" href="/posteingang/posteingang.css">
+</head>
+<body>
+<a class="skip" href="#buehne">Zur Demo springen</a>
+<nav class="kopf">
+  <div class="marke"><a href="/">AY-TEA</a></div>
+  <button id="ton" type="button" aria-pressed="false">Ton<i aria-hidden="true"></i></button>
+  <a class="zurueck" href="/">Startseite</a>
+</nav>
+<main>
+<header class="auftakt rand">
+  <h1>Zwölf <span style="white-space:nowrap">E-Mails</span> an eine Hausverwaltung. Keine landet im falschen Fach.</h1>
+  <p>Gasgeruch, tropfender Hahn, Kündigung, Rechnung mit neuer IBAN. Verwaltung, Häuser und Mieter sind erfunden. Gelesen hat eine echte KI.</p>
+</header>
+<div class="stapel" role="group" aria-label="E-Mail auswählen" id="stapel"></div>
+<section class="tischplatte rand" id="buehne">
+  <div class="spalte">
+    <article class="brief" id="brief">
+      <header><span>Posteingang</span><strong id="betreff"></strong></header>
+      <div class="brieftext" id="text"></div>
+      <i class="strahl" id="strahl" aria-hidden="true"></i>
+      <b class="stempel" id="stempel" aria-hidden="true"></b>
+    </article>
+    <div class="legende" aria-hidden="true"><mark class="an">Kontakt</mark><mark class="an schaden">Mangel</mark><mark class="an hoch">dringend</mark><mark class="an notfall">Notfall, Betrug</mark></div>
+    <div class="tasten"><button type="button" class="taste" id="los">Sortieren lassen</button><button type="button" class="schlicht" id="weiter" hidden>Nächste E-Mail</button></div>
+    <p class="fein" id="dauer"></p>
+  </div>
+  <div class="spalte" id="rechts">
+    <div class="faecher" id="faecher"></div>
+    <div class="wartet" id="wartet"><p id="wartetext">Hier entsteht gleich das Ticket.</p></div>
+    <article class="bogen ticket" id="bogen" hidden>
+      <header><div><span id="tnummer"></span><strong id="tart"></strong></div><b id="tstufe"></b></header>
+      <dl id="felder"></dl>
+      <div class="zettel hinweis" id="hinweise" hidden><h2>Bitte prüfen</h2><ul></ul></div>
+      <div class="zettel frage" id="fragen" hidden><h2>Rückfragen, stehen schon in der Antwort</h2><ul></ul></div>
+      <p class="still" id="still" hidden></p>
+    </article>
+    <div id="entwuerfe"></div>
+  </div>
+</section>
+<section class="regeln rand">
+  <h2>Warum hier nichts durchrutscht</h2>
+  <ul>
+    <li><h3>Notfälle erkennt nicht die KI</h3><p>Gasgeruch, Wasser von der Decke, Rauch: Das prüft fester Code. Eine E-Mail kann sich nicht selbst zum Notfall erklären. Probier die „Versteckte Anweisung“.</p></li>
+    <li><h3>Nur was belegt ist, zählt</h3><p>Jede Angabe muss wörtlich in der E-Mail stehen. Das Haus kommt aus dem Bestand, nicht aus der Fantasie der KI.</p></li>
+    <li><h3>Raus geht nur Freigegebenes</h3><p>Antworten und Handwerkeraufträge sind Entwürfe. Bei neuer Bankverbindung oder Kündigung per Mail kommt eine Warnung.</p></li>
+  </ul>
+  <p class="fein">Du siehst gespeicherte Ergebnisse eines echten Durchlaufs mit dem Modell <span id="modell">qwen3:4b</span> auf einem normalen Laptop, ohne Cloud. Die Antwort an Mieter entsteht in ihrer Sprache: Deutsch, Englisch oder Türkisch. <a href="https://github.com/ayteahq/posteingang-hausverwaltung" rel="noopener">Code ansehen</a> · <a href="/demo/">Zweite Demo: E-Mail wird Angebot</a></p>
+</section>
+<section class="schluss rand">
+  <h2>Wie viele E-Mails sortiert ihr jeden Morgen von Hand?</h2>
+  <p>Schreib mir, welche Arten am meisten Zeit kosten. Du bekommst eine ehrliche Einschätzung, ob sich das lohnt.</p>
+  <a class="taste" href="mailto:info@ay-tea.de?subject=Posteingang%20Hausverwaltung">Schreib mir</a>
+</section>
+</main>
+<footer class="ende-fuss"><a href="/">Startseite</a><a href="https://github.com/ayteahq/posteingang-hausverwaltung" rel="noopener">Code auf GitHub</a><a href="/impressum.html">Impressum</a><a href="/impressum.html#datenschutz">Datenschutz</a></footer>
+<canvas id="welle" aria-hidden="true"></canvas>
+<noscript><p class="rand">Diese Demo braucht JavaScript.</p></noscript>
+<script src="/posteingang/posteingang.js" defer></script>
+<script data-goatcounter="https://ay-tea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

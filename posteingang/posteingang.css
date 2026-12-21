@@ -1,0 +1,43 @@
+.brieftext mark.an.schaden{background:#ffd98f}
+.brieftext mark.an.hoch{background:#ffc18a}
+.brieftext mark.an.notfall,.brieftext mark.an.betrug{background:#f4a99c}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.85rem}
+.legende mark{color:#101a3a;padding:.1em .4em;background:#9fded7}
+.legende .schaden{background:#ffd98f}.legende .hoch{background:#ffc18a}.legende .notfall{background:#f4a99c}
+
+.stempel{position:absolute;right:clamp(14px,3vw,30px);top:64px;font:900 clamp(1.5rem,3vw,2.3rem)/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.25em .45em;border:5px solid currentColor;transform:rotate(-9deg);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stempel.notfall{color:var(--rot)}.stempel.hoch{color:#c96a10}.stempel.betrug{color:var(--rot)}.stempel.ablage{color:#6b7591}
+
+.faecher{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.fach{position:relative;height:84px;background:#152C74;border:1px solid #3a56b8;padding:10px 8px 8px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.fach::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--farbe)}
+.fach span{font-size:.78rem;line-height:1.2;font-weight:600;color:#d3dcf5;hyphens:auto;-webkit-hyphens:auto}
+.fach b{font:900 1.5rem/1 Archivo,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.fach.ziel{background:#fff}.fach.ziel span{color:#101a3a}.fach.ziel b{color:var(--kobalt)}
+.flugbrief{position:fixed;left:0;top:0;z-index:30;background:#fff;box-shadow:0 18px 40px rgba(8,20,46,.35);pointer-events:none;transform-origin:0 0}
+
+.ticket{border-top-color:var(--kobalt)}
+.ticket>header{flex-wrap:wrap;align-items:center}
+.ticket.hoch{border-top-color:#E8A33D}.ticket.notfall{border-top-color:var(--rot)}
+#tstufe{font:900 1.05rem Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:.3em .6em;background:#e3ebfb;color:var(--kobalt);white-space:nowrap}
+.ticket.hoch #tstufe{background:#fbe3c4;color:#8a4a0c}
+.ticket.notfall #tstufe{background:var(--rot);color:#fff;animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.55}}
+#felder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px}
+#felder dt{color:#4c5675}
+#felder dd small{color:#4c5675;font-size:.85rem}
+.still{margin-top:16px;color:#4c5675}
+
+.entwurf{background:#fff;color:#101a3a;margin-top:18px;padding:clamp(16px,2vw,26px);border-left:8px solid var(--tuerkis)}
+.entwurf.auftrag{border-left-color:#E8A33D}
+.entwurf h2{font:600 1.02rem/1.4 "Instrument Sans",sans-serif;letter-spacing:0;margin-bottom:10px}
+.entwurf pre{white-space:pre-wrap;font:inherit;line-height:1.6;overflow-wrap:anywhere;background:#f4f6fa;padding:12px 14px;margin-bottom:14px}
+.entwurf .tasten{margin-top:0}
+.entwurf .taste{background:var(--kobalt);color:#fff}
+.entwurf.frei{border-left-color:#0c7a71}
+.entwurf .gut{display:none;font:900 1.3rem Archivo,sans-serif;color:#0c7a71;animation:aufdruck .4s cubic-bezier(.2,1.6,.4,1)}
+.entwurf.frei .gut{display:inline-block}.entwurf.frei .taste{display:none}
+@keyframes aufdruck{from{transform:scale(2.4) rotate(-8deg);opacity:0}}
+
+@media(max-width:900px){.faecher{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ticket.notfall #tstufe{animation:none}}
