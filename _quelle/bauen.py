@@ -23,7 +23,7 @@ def seite(l):
     demo='<a class="leise" href="/demo/">Demo selbst ausprobieren</a>' if l=="de" else f'<a class="leise" href="#beispiel">{e("cta2")}</a>'
     probe=' <a href="/demo/">Selbst ausprobieren</a>' if l=="de" else ""
     farben="".join(f'<button type="button" data-f="{c}" style="background:{c}" aria-label="{E(t["a_farbe"])} {i}" aria-pressed="{"true" if i==1 else "false"}"></button>' for i,c in enumerate(("#1E3FA4","#17A398","#C6402F","#E8A33D","#101a3a","#ffffff"),1))
-    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"AY-TEA","url":B+PF[l],"email":"info@ay-tea.de","description":t["desc"],"founder":{"@type":"Person","name":"Celaleddin Mert Eraslan"},"areaServed":"DE","sameAs":["https://instagram.com/ayteahq","https://www.tiktok.com/@ayteahq","https://github.com/ayteahq"]},ensure_ascii=False)
+    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"AY-TEA","url":B+PF[l],"email":"info@ay-tea.de","description":t["desc"],"founder":{"@type":"Person","name":"Celaleddin Mert Eraslan"},"areaServed":"DE","sameAs":["https://www.instagram.com/aytea26","https://www.tiktok.com/@ayteahq","https://github.com/ayteahq"]},ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{l}">
 <head>
@@ -120,7 +120,7 @@ def seite(l):
 <footer class="ende">
   <canvas id="wand2" aria-hidden="true"></canvas>
   <div class="ende-text"><h2>{e("k_h")}</h2><p>{e("k_p")}</p><a class="adresse" href="{MAIL}">info@ay-tea.de</a></div>
-  <div class="ende-fuss"><a href="https://instagram.com/ayteahq" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ayteahq" rel="noopener">TikTok</a><a href="https://github.com/ayteahq" rel="noopener">GitHub</a><a href="/impressum.html">{e("imp")}</a><a href="/impressum.html#datenschutz">{e("ds")}</a><button type="button" id="tee-auf">{e("tee")}</button></div>
+  <div class="ende-fuss"><a href="https://www.instagram.com/aytea26" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ayteahq" rel="noopener">TikTok</a><a href="https://github.com/ayteahq" rel="noopener">GitHub</a><a href="/impressum.html">{e("imp")}</a><a href="/impressum.html#datenschutz">{e("ds")}</a><button type="button" id="tee-auf">{e("tee")}</button></div>
 </footer>
 <dialog id="tee" aria-label="{E(t["tee"])}"><div class="flut" aria-hidden="true"></div><div class="tee-in">
   <svg viewBox="0 0 120 190" aria-hidden="true"><defs><clipPath id="g"><path d="M27 12C29 48 43 62 41 84C39 108 22 120 25 148Q28 164 60 164Q92 164 95 148C98 120 81 108 79 84C77 62 91 48 93 12Z"/></clipPath></defs><g clip-path="url(#g)"><rect class="tee-voll" x="15" y="32" width="90" height="140"/></g><path class="glas" d="M27 12C29 48 43 62 41 84C39 108 22 120 25 148Q28 164 60 164Q92 164 95 148C98 120 81 108 79 84C77 62 91 48 93 12"/><ellipse class="glas" cx="60" cy="172" rx="50" ry="9"/></svg>
