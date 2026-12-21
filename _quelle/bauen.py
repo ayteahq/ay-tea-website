@@ -22,6 +22,9 @@ def seite(l):
     fq="".join(f'<details><summary>{e(f"faq{i}_q")}</summary><p>{e(f"faq{i}_a")}</p></details>' for i in range(2,7) if f"faq{i}_q" in t)
     vl="".join(f'<li><a href="https://www.etsy.com/listing/{n}" rel="noopener">{E(s)}<span>Etsy</span></a></li>' for n,s in zip(ETSY,t["s"]))
     vl+=f'<li><a href="https://www.etsy.com/shop/AYTEAvorlagen" rel="noopener">{e("shop_etsy_all")}<span>Etsy</span></a></li><li><a href="https://aytea.gumroad.com" rel="noopener">{e("shop_gum")}<span>Gumroad</span></a></li><li><a href="https://www.fiverr.com/ayteahq/erstelle-oder-passe-deine-excel-und-google-sheets-vorlage-an" rel="noopener">{e("shop_fiverr")}<span>Fiverr</span></a></li>'
+    # Die Demo gibt es bisher nur auf Deutsch
+    demo='<a class="leise" href="/demo/">Demo selbst ausprobieren</a>' if l=="de" else f'<a class="leise" href="#beispiel">{e("cta2")}</a>'
+    probe=' <a href="/demo/">Selbst ausprobieren</a>' if l=="de" else ""
     farben="".join(f'<button type="button" data-f="{c}" style="background:{c}" aria-label="{E(t["a_farbe"])} {i}" aria-pressed="{"true" if i==1 else "false"}"></button>' for i,c in enumerate(("#1E3FA4","#17A398","#C6402F","#E8A33D","#101a3a","#ffffff"),1))
     ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"AY-TEA","url":B+PF[l],"email":"info@ay-tea.de","description":t["desc"],"founder":{"@type":"Person","name":"Celaleddin Mert Eraslan"},"areaServed":"DE","sameAs":["https://instagram.com/ayteahq","https://www.tiktok.com/@ayteahq","https://github.com/ayteahq"]},ensure_ascii=False)
     return f'''<!DOCTYPE html>
@@ -61,7 +64,7 @@ def seite(l):
   <div class="held-text">
     <h1>{t["h1"]}</h1>
     <p>{e("sub")}</p>
-    <div class="tasten"><a class="taste" href="{MAIL}">{e("cta")}</a><a class="leise" href="#beispiel">{e("cta2")}</a></div>
+    <div class="tasten"><a class="taste" href="{MAIL}">{e("cta")}</a>{demo}</div>
   </div>
 </header>
 <main id="inhalt">
@@ -73,7 +76,7 @@ def seite(l):
       <article class="blatt"><header><span>AY-TEA</span><strong>{e("d_out")}</strong></header><dl>{felder}</dl>
         <footer><span class="warten" role="status" data-fertig="{E(t["d_done"])}">{e("d_wait")}</span><button type="button" class="taste" id="frei">{e("d_ok")}</button></footer></article>
     </div>
-    <p class="fein">{e("d_note")}</p>
+    <p class="fein">{e("d_note")}{probe}</p>
   </div>
 </section>
 <section class="abgeben">
@@ -133,4 +136,4 @@ def seite(l):
 '''
 for l,p in PF.items():
     d="."+p; os.makedirs(d,exist_ok=True); open(d+"index.html","w",encoding="utf-8",newline="\n").write(seite(l))
-open("sitemap.xml","w",encoding="utf-8",newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{B}{p}</loc></url>\n" for p in PF.values())+"</urlset>\n")
+open("sitemap.xml","w",encoding="utf-8",newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{B}{p}</loc></url>\n" for p in [*PF.values(),"/demo/"])+"</urlset>\n")

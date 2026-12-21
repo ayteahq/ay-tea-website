@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Aus einer E-Mail wird ein Angebot | AY-TEA</title>
+<meta name="description" content="Sieh zu, wie eine KI eine Kundenanfrage liest und daraus ein Angebot vorbereitet. Mengen und Preise änderst du selbst, und erst deine Freigabe zählt.">
+<link rel="canonical" href="https://ay-tea.de/demo/">
+<meta name="theme-color" content="#F7F8F4">
+<meta property="og:title" content="Aus einer E-Mail wird ein Angebot">
+<meta property="og:description" content="Such dir eine E-Mail aus und sieh zu, wie daraus ein Angebot entsteht.">
+<meta property="og:url" content="https://ay-tea.de/demo/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ay-tea.de/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E3FA4'/%3E%3Cpath d='M42 46A19 19 0 1 1 42 18A15 15 0 1 0 42 46Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/demo/demo.css">
+</head>
+<body>
+<a class="skip" href="#buehne">Zur Demo springen</a>
+<nav class="kopf">
+  <div class="marke"><a href="/">AY-TEA</a></div>
+  <button id="ton" type="button" aria-pressed="false">Ton<i aria-hidden="true"></i></button>
+  <a class="zurueck" href="/">Startseite</a>
+</nav>
+<main>
+<header class="auftakt rand">
+  <h1>Such dir eine <span style="white-space:nowrap">E-Mail</span> aus. Das Angebot macht sich fast von selbst.</h1>
+  <p>Betrieb, Kunden und Preise sind erfunden. Gelesen hat die E-Mails eine echte KI.</p>
+</header>
+<div class="stapel" role="group" aria-label="E-Mail auswählen" id="stapel"></div>
+<section class="tischplatte rand" id="buehne">
+  <div class="spalte">
+    <article class="brief" id="brief">
+      <header><span>Posteingang</span><strong id="betreff"></strong></header>
+      <div class="brieftext" id="text"></div>
+      <i class="strahl" id="strahl" aria-hidden="true"></i>
+    </article>
+    <div class="tasten"><button type="button" class="taste" id="los">E-Mail lesen lassen</button><button type="button" class="schlicht" id="weiter" hidden>Nächste E-Mail</button></div>
+    <p class="fein" id="dauer"></p>
+  </div>
+  <div class="spalte" id="rechts">
+    <div class="wartet" id="wartet"><p id="wartetext">Hier entsteht gleich das Angebot.</p></div>
+    <article class="bogen" id="bogen" hidden>
+      <header><div><span>Elektro Muster</span><strong>Angebot</strong></div><b id="stand" role="status">Entwurf</b></header>
+      <dl id="kontakt"></dl>
+      <div class="posten" id="posten"></div>
+      <dl class="summen"><div><dt>Netto</dt><dd id="netto"></dd></div><div><dt id="ustname"></dt><dd id="ust"></dd></div><div class="gesamt"><dt>Gesamt</dt><dd id="brutto"></dd></div></dl>
+      <div class="zettel frage" id="fragen" hidden><h2>Rückfragen an den Kunden</h2><ul></ul></div>
+      <div class="zettel hinweis" id="hinweise" hidden><h2>Bitte prüfen</h2><ul></ul></div>
+      <div class="tasten"><button type="button" class="taste" id="frei">Freigeben</button><button type="button" class="schlicht" id="druck" hidden>Als PDF speichern</button></div>
+      <p class="melde" id="melde" role="alert"></p>
+    </article>
+    <details class="antwort" id="antwortkasten" hidden><summary>Antwort an den Kunden</summary><p id="antwort"></p></details>
+  </div>
+</section>
+<section class="regeln rand">
+  <h2>Warum du der KI hier nicht blind vertrauen musst</h2>
+  <ul>
+    <li><h3>Sie liest nur</h3><p>Die KI sucht Name, Adresse, Termin und Arbeiten heraus. Übernommen wird, was wirklich in der E-Mail steht.</p></li>
+    <li><h3>Sie kennt keine Preise</h3><p>Gerechnet wird mit der Preisliste. Ändere oben einen Einzelpreis, und das Angebot rechnet sofort neu.</p></li>
+    <li><h3>Sie verschickt nichts</h3><p>Fehlt eine Angabe, entsteht eine Rückfrage. Ohne deine Freigabe geht nichts raus.</p></li>
+  </ul>
+  <p class="fein">Auf dieser Seite siehst du gespeicherte Ergebnisse eines echten Durchlaufs mit dem Modell <span id="modell">qwen3:4b</span>. Es lief auf einem normalen Laptop, ohne Cloud. Eigene E-Mails kannst du hier nicht einfügen, in einem Gespräch zeige ich es dir gern live.</p>
+</section>
+<section class="schluss rand">
+  <h2>Welche E-Mail tippst du jeden Tag ab?</h2>
+  <p>Beschreib sie in zwei Sätzen. Du bekommst eine ehrliche Einschätzung, ob sich das lohnt.</p>
+  <a class="taste" href="mailto:info@ay-tea.de?subject=Meine%20t%C3%A4gliche%20E-Mail">Schreib mir</a>
+</section>
+</main>
+<footer class="ende-fuss"><a href="/">Startseite</a><!--REPO--><a href="/impressum.html">Impressum</a><a href="/impressum.html#datenschutz">Datenschutz</a></footer>
+<canvas id="welle" aria-hidden="true"></canvas>
+<noscript><p class="rand">Diese Demo braucht JavaScript.</p></noscript>
+<script src="/demo/demo.js" defer></script>
+<script data-goatcounter="https://ay-tea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
