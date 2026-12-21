@@ -1,0 +1,38 @@
+name: Auf netcup hochladen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: netcup
+  cancel-in-progress: true
+
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.NETCUP_HOST }}
+    steps:
+      - name: Zugang vorhanden?
+        id: pruefen
+        run: |
+          if [ -z "$HOST" ]; then echo "Noch kein netcup-Zugang hinterlegt, übersprungen."; echo "los=nein" >> "$GITHUB_OUTPUT"; else echo "los=ja" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.pruefen.outputs.los == 'ja'
+      - name: Schlüssel einrichten
+        if: steps.pruefen.outputs.los == 'ja'
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.NETCUP_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "${{ secrets.NETCUP_PORT || '22' }}" "$HOST" >> ~/.ssh/known_hosts
+      - name: Hochladen
+        if: steps.pruefen.outputs.los == 'ja'
+        run: |
+          rsync -az --delete --exclude '.git*' --exclude '_quelle' --exclude 'CNAME' --exclude 'README.md' \
+            -e "ssh -p ${{ secrets.NETCUP_PORT || '22' }}" ./ "${{ secrets.NETCUP_USER }}@$HOST:${{ secrets.NETCUP_PFAD }}"
+      - name: Prüfen
+        if: steps.pruefen.outputs.los == 'ja'
+        run: curl -fsS -o /dev/null -w "%{http_code}\n" --resolve "ay-tea.de:443:$(getent hosts "$HOST" | cut -d' ' -f1)" https://ay-tea.de/ || true
