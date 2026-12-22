@@ -1,4 +1,8 @@
+from pathlib import Path
+import hashlib
 import json,html,os,re
+
+STAND = hashlib.sha256((Path(__file__).resolve().parent.parent / "assets/site.css").read_bytes()).hexdigest()[:8]
 T=json.load(open("_quelle/texte.json",encoding="utf-8")); B="https://ay-tea.de"
 NAME=dict(de="Deutsch",tr="Türkçe",en="English",fr="Français",it="Italiano",es="Español",pt="Português")
 PF={x:"/" if x=="de" else f"/{x}/" for x in NAME}; E=html.escape
@@ -44,7 +48,7 @@ def seite(l):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E3FA4'/%3E%3Cpath d='M42 46A19 19 0 1 1 42 18A15 15 0 1 0 42 46Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/archivo-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={STAND}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -81,6 +85,7 @@ def seite(l):
   <p class="lauf">{reihe(t["g1"])}</p>
   <p class="lauf">{reihe(t["g2"])}</p>
 </section>
+<figure class="foto-band"><img src="/bilder/werkbank-1800.webp" srcset="/bilder/werkbank-800.webp 800w, /bilder/werkbank-1800.webp 1800w" sizes="(max-width:700px) 130vw, 100vw" width="1800" height="900" alt="{E(t["foto1"])}" loading="lazy" decoding="async"></figure>
 <section class="rechner rand">
   <div class="rechner-text">
     <h2>{e("r_h")}</h2>
@@ -100,7 +105,7 @@ def seite(l):
 </section>
 <p class="fein satz rand">{e("pr_n1")}<br>{e("pr_n2")} <a href="https://www.digitalbonus.bayern/foerderprogramm/" rel="noopener">{e("pr_link")}</a></p>
 <section class="ueber rand">
-  <h2>{e("u_h")}</h2>
+  <div><h2>{e("u_h")}</h2><figure class="foto-tee"><img src="/bilder/tee-960.webp" srcset="/bilder/tee-560.webp 560w, /bilder/tee-960.webp 960w" sizes="(max-width:900px) 90vw, 38vw" width="960" height="720" alt="{E(t["foto2"])}" loading="lazy" decoding="async"></figure></div>
   <div><p class="gross">{e("u_p")}</p>
   <p><strong>{e("case_h")}.</strong> {e("case_p")} <a href="https://github.com/ayteahq/google-review-automation" rel="noopener">{e("case_a")}</a></p></div>
 </section>

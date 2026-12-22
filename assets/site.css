@@ -128,6 +128,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--akzent)}
 .ueber,.fragen,.vorlagen{display:grid;grid-template-columns:5fr 7fr;gap:30px clamp(30px,7vw,120px);padding-block:clamp(70px,13vh,140px)}
 .ueber .gross{font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.4;margin-bottom:1.2em}
 .ueber p{max-width:46ch}
+.foto-band,.foto-tee{margin:0;overflow:hidden}
+.foto-band{height:clamp(260px,46vw,620px)}
+.foto-band img,.foto-tee img{display:block;width:100%;height:100%;object-fit:cover}
+.foto-tee{margin-top:28px;aspect-ratio:4/3;max-width:560px}
+.nacht .foto-band img,.nacht .foto-tee img{filter:brightness(.82)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.foto-band img{animation:heran linear both;animation-timeline:view()}}}
+@keyframes heran{from{transform:scale(1.16)}to{transform:scale(1)}}
 .ablauf{padding-block:clamp(70px,13vh,140px);background:var(--tuerkis);color:#08142e}
 .ablauf ol{counter-reset:s;margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .ablauf li{counter-increment:s}
