@@ -34,16 +34,7 @@ jobs:
           PORT: ${{ secrets.NETCUP_PORT || '22' }}
           BENUTZER: ${{ secrets.NETCUP_USER }}
           PFAD: ${{ secrets.NETCUP_PFAD }}
-        run: |
-          set -euo pipefail
-          ordner="${PFAD%/}"
-          if [ -z "$BENUTZER" ] || ! [[ "$ordner" =~ ^/?([A-Za-z0-9._-]+/)*httpdocs(/[A-Za-z0-9._-]+)*$ ]] || [[ "/$ordner/" == *"/../"* ]]; then
-            echo "Abbruch: NETCUP_USER fehlt oder NETCUP_PFAD liegt nicht in httpdocs."
-            exit 1
-          fi
-          test -s index.html
-          rsync -az --delete --max-delete=50 --exclude '.git*' --exclude '.well-known' --exclude '_quelle' --exclude 'CNAME' --exclude 'README.md' \
-            -e "ssh -p $PORT" ./ "$BENUTZER@$HOST:$ordner/"
+        run: bash _quelle/hochladen.sh
       - name: Prüfen
         if: steps.pruefen.outputs.los == 'ja'
         run: |
