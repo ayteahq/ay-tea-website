@@ -3,7 +3,9 @@
   "nav_price": "Pakete",
   "p1_t": "Einstieg",
   "p1_h": "Automatisierungs-Check",
-  "foto1": "Hände am Laptop auf einer Werkbank, daneben Werkzeug, Notizbuch und eine Skizze", "foto2": "Türkisches Teeglas vor einem aufgeklappten Laptop", "p1_p": "Ein Video-Call von 60 bis 90 Minuten über deine wiederkehrenden Aufgaben. Danach weißt du, welche drei bis fünf Abläufe sich zu automatisieren lohnen. Reicht dafür ein fertiges Programm, sage ich dir das.",
+  "foto1": "Hände am Laptop auf einer Werkbank, daneben Werkzeug, Notizbuch und eine Skizze",
+  "foto2": "Türkisches Teeglas vor einem aufgeklappten Laptop",
+  "p1_p": "Ein Video-Call von 60 bis 90 Minuten über deine wiederkehrenden Aufgaben. Danach weißt du, welche drei bis fünf Abläufe sich zu automatisieren lohnen. Reicht dafür ein fertiges Programm, sage ich dir das.",
   "p1_a": "Schriftliche Auswertung mit Festpreis je Ablauf",
   "p1_b": "Wird bei einem Folgeauftrag voll angerechnet",
   "p2_t": "Einzelner Ablauf",
@@ -153,13 +155,19 @@
   "a_farbe": "Farbe",
   "a_flaeche": "Malfläche für deine Kachel",
   "ton": "Ton",
-  "sprache": "Sprache"
+  "sprache": "Sprache",
+  "p7_h": "Kleine Korrekturen",
+  "p7_p": "Deine Website steht, aber etwas hakt: tote Links, eine langsame Startseite oder veraltete Angaben. Ich behebe genau die Punkte, die wir vorher festlegen.",
+  "p7_a": "Fester Preis für eine kurze Liste",
+  "p7_b": "Du behältst deine Website und deinen Anbieter"
  },
  "en": {
   "nav_price": "Packages",
   "p1_t": "Start here",
   "p1_h": "Automation assessment",
-  "foto1": "Hands on a laptop on a workbench, next to tools, a notebook and a sketch", "foto2": "A glass of Turkish tea in front of an open laptop", "p1_p": "A 60–90-minute video call about your recurring tasks. Afterwards, you’ll know which three to five workflows are worth automating. If an off-the-shelf tool is enough, I’ll tell you.",
+  "foto1": "Hands on a laptop on a workbench, next to tools, a notebook and a sketch",
+  "foto2": "A glass of Turkish tea in front of an open laptop",
+  "p1_p": "A 60–90-minute video call about your recurring tasks. Afterwards, you’ll know which three to five workflows are worth automating. If an off-the-shelf tool is enough, I’ll tell you.",
   "p1_a": "Written summary with a fixed price per workflow",
   "p1_b": "Fully credited against a follow-up project",
   "p2_t": "Single workflow",
@@ -309,13 +317,19 @@
   "a_farbe": "Colour",
   "a_flaeche": "Drawing area for your tile",
   "ton": "Sound",
-  "sprache": "Language"
+  "sprache": "Language",
+  "p7_h": "Small fixes",
+  "p7_p": "Your website is up, but something isn’t right: dead links, a slow home page or outdated details. I fix exactly the points we agree on beforehand.",
+  "p7_a": "Fixed price for a short list",
+  "p7_b": "You keep your website and your provider"
  },
  "tr": {
   "nav_price": "Paketler",
   "p1_t": "Başlangıç",
   "p1_h": "Otomasyon analizi",
-  "foto1": "Tezgâhın üzerindeki dizüstü bilgisayarda çalışan eller, yanında aletler, defter ve bir çizim", "foto2": "Açık bir dizüstü bilgisayarın önünde ince belli çay bardağı", "p1_p": "Tekrarlayan işleriniz hakkında 60–90 dakikalık bir görüntülü görüşme. Görüşmenin sonunda otomatikleştirmeye değer üç ila beş iş sürecini belirlemiş olursunuz. Hazır bir program yeterliyse bunu size söylerim.",
+  "foto1": "Tezgâhın üzerindeki dizüstü bilgisayarda çalışan eller, yanında aletler, defter ve bir çizim",
+  "foto2": "Açık bir dizüstü bilgisayarın önünde ince belli çay bardağı",
+  "p1_p": "Tekrarlayan işleriniz hakkında 60–90 dakikalık bir görüntülü görüşme. Görüşmenin sonunda otomatikleştirmeye değer üç ila beş iş sürecini belirlemiş olursunuz. Hazır bir program yeterliyse bunu size söylerim.",
   "p1_a": "Süreç başına sabit fiyatlı yazılı değerlendirme",
   "p1_b": "Sonraki bir projede bu ücretin tamamı proje bedelinden düşülür.",
   "p2_t": "Tek süreç",
@@ -465,7 +479,11 @@
   "a_farbe": "Renk",
   "a_flaeche": "Çinin için çizim alanı",
   "ton": "Ses",
-  "sprache": "Dil"
+  "sprache": "Dil",
+  "p7_h": "Küçük düzeltmeler",
+  "p7_p": "Web siten hazır ama bir şeyler aksıyor: çalışmayan bağlantılar, yavaş açılan ana sayfa ya da eski bilgiler. Önceden kararlaştırdığımız noktaları düzeltirim.",
+  "p7_a": "Kısa bir liste için sabit fiyat",
+  "p7_b": "Web siten ve sağlayıcın aynı kalır"
  },
  "fr": {
   "title": "AY-TEA : automatisation et sites web pour petites entreprises",
@@ -555,7 +573,9 @@
    "En 1554 ouvraient les premiers cafés d’Istanbul."
   ],
   "p1_h": "Diagnostic d’automatisation",
-  "foto1": "Des mains sur un ordinateur portable posé sur un établi, à côté d’outils, d’un carnet et d’un croquis", "foto2": "Un verre de thé turc devant un ordinateur portable ouvert", "p1_p": "Un appel vidéo de 60 à 90 minutes consacré à vos tâches récurrentes. Vous saurez ensuite quels sont les trois à cinq processus qui méritent d’être automatisés. Si un logiciel existant suffit, je vous le dis.",
+  "foto1": "Des mains sur un ordinateur portable posé sur un établi, à côté d’outils, d’un carnet et d’un croquis",
+  "foto2": "Un verre de thé turc devant un ordinateur portable ouvert",
+  "p1_p": "Un appel vidéo de 60 à 90 minutes consacré à vos tâches récurrentes. Vous saurez ensuite quels sont les trois à cinq processus qui méritent d’être automatisés. Si un logiciel existant suffit, je vous le dis.",
   "p1_a": "Compte rendu écrit avec prix fixe par processus",
   "p1_b": "Entièrement déduit d’un projet suivant",
   "p2_h": "Automatisation d’un processus",
@@ -608,7 +628,11 @@
   "a_farbe": "Couleur",
   "a_flaeche": "Zone de dessin de votre carreau",
   "ton": "Son",
-  "sprache": "Langue"
+  "sprache": "Langue",
+  "p7_h": "Petites corrections",
+  "p7_p": "Ton site est en ligne, mais quelque chose coince : liens morts, page d’accueil lente ou informations dépassées. Je corrige exactement les points convenus à l’avance.",
+  "p7_a": "Prix fixe pour une courte liste",
+  "p7_b": "Tu gardes ton site et ton hébergeur"
  },
  "es": {
   "title": "AY-TEA: automatización y webs para pequeñas empresas",
@@ -698,7 +722,9 @@
    "En 1554 abrieron los primeros cafés de Estambul."
   ],
   "p1_h": "Diagnóstico de automatización",
-  "foto1": "Manos sobre un portátil en un banco de trabajo, junto a herramientas, un cuaderno y un boceto", "foto2": "Un vaso de té turco delante de un portátil abierto", "p1_p": "Una videollamada de 60 a 90 minutos sobre tus tareas repetitivas. Después sabrás qué tres a cinco procesos merece la pena automatizar. Si basta con un programa ya existente, te lo diré.",
+  "foto1": "Manos sobre un portátil en un banco de trabajo, junto a herramientas, un cuaderno y un boceto",
+  "foto2": "Un vaso de té turco delante de un portátil abierto",
+  "p1_p": "Una videollamada de 60 a 90 minutos sobre tus tareas repetitivas. Después sabrás qué tres a cinco procesos merece la pena automatizar. Si basta con un programa ya existente, te lo diré.",
   "p1_a": "Informe escrito con precio cerrado por proceso",
   "p1_b": "Se descuenta por completo del siguiente proyecto",
   "p2_h": "Automatización de un proceso",
@@ -751,7 +777,11 @@
   "a_farbe": "Color",
   "a_flaeche": "Zona de dibujo de tu azulejo",
   "ton": "Sonido",
-  "sprache": "Idioma"
+  "sprache": "Idioma",
+  "p7_h": "Pequeñas correcciones",
+  "p7_p": "Tu web ya está en línea, pero algo falla: enlaces rotos, una página de inicio lenta o datos desactualizados. Corrijo exactamente los puntos que acordemos antes.",
+  "p7_a": "Precio fijo para una lista corta",
+  "p7_b": "Conservas tu web y tu proveedor"
  },
  "it": {
   "title": "AY-TEA: automazione e siti web per piccole imprese",
@@ -841,7 +871,9 @@
    "Nel 1554 aprirono i primi caffè di Istanbul."
   ],
   "p1_h": "Analisi dell’automazione",
-  "foto1": "Mani su un portatile sopra un banco da lavoro, accanto ad attrezzi, un quaderno e uno schizzo", "foto2": "Un bicchiere di tè turco davanti a un portatile aperto", "p1_p": "Una videochiamata di 60–90 minuti sulle tue attività ricorrenti. Al termine saprai quali sono i tre-cinque processi che vale la pena automatizzare. Se basta un programma già pronto, te lo dico.",
+  "foto1": "Mani su un portatile sopra un banco da lavoro, accanto ad attrezzi, un quaderno e uno schizzo",
+  "foto2": "Un bicchiere di tè turco davanti a un portatile aperto",
+  "p1_p": "Una videochiamata di 60–90 minuti sulle tue attività ricorrenti. Al termine saprai quali sono i tre-cinque processi che vale la pena automatizzare. Se basta un programma già pronto, te lo dico.",
   "p1_a": "Resoconto scritto con prezzo fisso per processo",
   "p1_b": "Il costo viene interamente detratto dal preventivo di un progetto successivo",
   "p2_h": "Automazione di un processo",
@@ -894,7 +926,11 @@
   "a_farbe": "Colore",
   "a_flaeche": "Area di disegno della tua piastrella",
   "ton": "Suono",
-  "sprache": "Lingua"
+  "sprache": "Lingua",
+  "p7_h": "Piccole correzioni",
+  "p7_p": "Il tuo sito è online, ma qualcosa non va: link interrotti, una home lenta o dati non aggiornati. Correggo esattamente i punti concordati prima.",
+  "p7_a": "Prezzo fisso per una lista breve",
+  "p7_b": "Mantieni il tuo sito e il tuo provider"
  },
  "pt": {
   "title": "AY-TEA: automação e sites para pequenas empresas",
@@ -984,7 +1020,9 @@
    "Em 1554 abriram os primeiros cafés de Istambul."
   ],
   "p1_h": "Diagnóstico de automação",
-  "foto1": "Mãos num portátil sobre uma bancada de trabalho, ao lado de ferramentas, um caderno e um esboço", "foto2": "Um copo de chá turco em frente a um portátil aberto", "p1_p": "Uma videochamada de 60 a 90 minutos sobre as suas tarefas recorrentes. No final, saberá quais são os três a cinco processos que vale a pena automatizar. Se um programa já existente for suficiente, digo-lho.",
+  "foto1": "Mãos num portátil sobre uma bancada de trabalho, ao lado de ferramentas, um caderno e um esboço",
+  "foto2": "Um copo de chá turco em frente a um portátil aberto",
+  "p1_p": "Uma videochamada de 60 a 90 minutos sobre as suas tarefas recorrentes. No final, saberá quais são os três a cinco processos que vale a pena automatizar. Se um programa já existente for suficiente, digo-lho.",
   "p1_a": "Relatório escrito com preço fixo por processo",
   "p1_b": "Descontado por inteiro no projeto seguinte",
   "p2_h": "Automatização de um processo",
@@ -1037,6 +1075,10 @@
   "a_farbe": "Cor",
   "a_flaeche": "Área de desenho do seu azulejo",
   "ton": "Som",
-  "sprache": "Língua"
+  "sprache": "Língua",
+  "p7_h": "Pequenas correções",
+  "p7_p": "O teu site está online, mas algo falha: links que não funcionam, uma página inicial lenta ou dados desatualizados. Corrijo exatamente os pontos que combinarmos antes.",
+  "p7_a": "Preço fixo para uma lista curta",
+  "p7_b": "Manténs o teu site e o teu fornecedor"
  }
 }

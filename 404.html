@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden | AY-TEA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E3FA4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E3FA4'/%3E%3Cpath d='M42 46A19 19 0 1 1 42 18A15 15 0 1 0 42 46Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css?v=90981c75">
+<link rel="stylesheet" href="/website-check/check.css?v=35264426">
+<style>
+body{background:var(--kobalt);color:#fff;min-height:100svh;display:grid;place-items:center}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,110px);align-items:center;padding:clamp(28px,6vw,90px);max-width:1300px}
+h1{font-size:clamp(2.1rem,4.8vw,4.6rem)}
+main p{margin:20px 0 28px;max-width:36ch;font-size:1.15rem}
+.taste{background:#fff;color:var(--kobalt)}
+#feld{position:relative;aspect-ratio:1;width:min(100%,62svh);justify-self:center}
+#feld button{position:absolute;width:50%;height:50%;background:none;border:0}
+#feld button:focus-visible{outline:4px solid #E8A33D;outline-offset:-4px}
+#feld.ganz .kachel{animation:ganz .8s cubic-bezier(.2,1.4,.4,1)}
+@media(max-width:760px){main{grid-template-columns:1fr}#feld{width:min(100%,38svh);justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1 id="titel">Hier ist etwas verrutscht.</h1>
+    <p id="satz" role="status">Diese Seite gibt es nicht. Tippe auf die Kachel und dreh sie zurecht, oder geh direkt zur Startseite.</p>
+    <a class="taste" id="heim" href="/">Zur Startseite</a>
+  </div>
+  <div id="feld"></div>
+</main>
+<script src="/assets/kachel.js?v=e9e624ab"></script>
+<script>
+(() => {
+  const T = {
+    de: ["Hier ist etwas verrutscht.", "Diese Seite gibt es nicht. Tippe auf die Kachel und dreh sie zurecht, oder geh direkt zur Startseite.", "Zur Startseite", "Passt. Die Seite gibt es trotzdem nicht.", "Kachelteil drehen"],
+    en: ["Something has slipped here.", "This page doesn’t exist. Tap the tile to turn it into place, or go straight to the home page.", "Go to the home page", "That fits. The page still doesn’t exist.", "Turn this part of the tile"],
+    tr: ["Burada bir şey kaymış.", "Böyle bir sayfa yok. Çiniye dokunup parçaları yerine çevir ya da doğrudan ana sayfaya git.", "Ana sayfaya git", "Tamam, oturdu. Ama bu sayfa yine de yok.", "Çininin bu parçasını çevir"],
+    fr: ["Quelque chose a glissé ici.", "Cette page n’existe pas. Touche le carreau pour le remettre en place, ou va directement à l’accueil.", "Aller à l’accueil", "C’est en place. La page n’existe toujours pas.", "Tourner cette partie du carreau"],
+    es: ["Aquí algo se ha movido.", "Esta página no existe. Toca el azulejo para colocarlo bien o ve directamente al inicio.", "Ir al inicio", "Encaja. La página sigue sin existir.", "Girar esta parte del azulejo"],
+    it: ["Qui qualcosa si è spostato.", "Questa pagina non esiste. Tocca la piastrella per rimetterla a posto o vai direttamente alla home.", "Vai alla home", "È a posto. La pagina però non esiste lo stesso.", "Gira questa parte della piastrella"],
+    pt: ["Algo saiu do lugar aqui.", "Esta página não existe. Toca no azulejo para o pôr no lugar ou vai diretamente para o início.", "Ir para o início", "Encaixou. A página continua a não existir.", "Rodar esta parte do azulejo"]
+  };
+  const pfad = location.pathname.split("/")[1];
+  const l = T[pfad] ? pfad : "de";
+  const t = T[l];
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = l;
+  $("titel").textContent = t[0];
+  $("satz").textContent = t[1];
+  $("heim").textContent = t[2];
+  if (l !== "de") $("heim").href = `/${l}/`;
+  const drehung = [1, 2, 3, 2];
+  const svg = kachel(drehung);
+  $("feld").append(svg);
+  const viertel = svg.querySelectorAll(".viertel");
+  [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([x, y], i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.style.left = `${x * 50}%`;
+    b.style.top = `${y * 50}%`;
+    b.setAttribute("aria-label", `${t[4]} (${i + 1})`);
+    b.onclick = () => {
+      viertel[i].style.setProperty("--d", ++drehung[i]);
+      const ganz = drehung.every(d => d % 4 === 0);
+      $("feld").classList.toggle("ganz", ganz);
+      if (ganz) $("satz").textContent = t[3];
+    };
+    $("feld").append(b);
+  });
+})();
+</script>
+</body>
+</html>

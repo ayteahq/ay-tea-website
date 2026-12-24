@@ -1,0 +1,61 @@
+[hidden]{display:none!important}
+.zurueck{white-space:nowrap}
+.kachel{display:block;width:100%;height:100%;--k-grund:#F7F8F4;--k-ring:#1E3FA4;--k-blatt:#C6402F;--k-mitte:#17A398}
+.viertel{transform-box:view-box;transform-origin:25px 25px;transform:rotate(calc(var(--d)*90deg));transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.check-auftakt{padding-top:clamp(100px,15vh,150px);padding-bottom:clamp(28px,5vh,50px);display:grid;grid-template-columns:7fr 4fr;gap:20px clamp(30px,6vw,100px);align-items:end}
+.check-auftakt h1{font-size:clamp(2.2rem,5.2vw,5rem)}
+.check-auftakt p{max-width:36ch;font-size:1.15rem}
+
+.check{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:start;padding-block:clamp(28px,5vw,64px);background:var(--kobalt);color:#fff;scroll-margin-top:60px}
+.wand{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;position:sticky;top:84px}
+.wand button{position:relative;aspect-ratio:1;padding:0;border:0;background:none;display:block;overflow:hidden}
+.wand button:disabled{cursor:default}
+.wand .kachel{transition:opacity .3s}
+.wand [data-a=""] .kachel{--k-grund:#2a4bb0;--k-ring:#4463c0;--k-blatt:#4463c0;--k-mitte:#3a59b8}
+.wand [data-a=nein] .kachel{--k-grund:#fbe6e1;--k-ring:#C6402F;--k-blatt:#8f2a14;--k-mitte:#101a3a}
+.wand [data-a=offen] .kachel{--k-grund:#fbeed6;--k-ring:#E8A33D;--k-blatt:#101a3a;--k-mitte:#E8A33D}
+.wand [aria-current]{outline:4px solid #fff;outline-offset:-1px;z-index:1}
+.wand button:focus-visible{outline:4px solid #E8A33D;outline-offset:2px;z-index:2}
+
+.karte,.ergebnis{min-width:0}
+.karte{display:flex;flex-direction:column;min-height:380px}
+.zaehler{color:#d3dcf5;margin-bottom:14px}
+.karte h2,.ergebnis h2{font-size:clamp(1.65rem,3.1vw,2.9rem);line-height:1.08;outline:none}
+.hilfe{margin-top:16px;max-width:44ch;font-size:1.1rem;color:#e4eafa}
+.antworten{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:30px}
+.antworten button{min-height:64px;border:0;background:#fff;color:#101a3a;font:900 1.35rem Archivo,sans-serif;transition:transform .15s,background .15s}
+.antworten button:hover{transform:translate(3px,-3px)}
+.antworten [data-a=ja]:hover{background:#9fded7}
+.antworten [data-a=nein]:hover{background:#f3b9ae}
+.antworten [data-a=offen]{grid-column:1/-1;background:none;color:#fff;border:2px solid #8fa5e3;font:600 1.05rem "Instrument Sans",sans-serif;min-height:52px}
+.check :focus-visible{outline-color:#E8A33D}
+.karte h2:focus-visible,.ergebnis h2:focus-visible{outline:none}
+
+#satz{margin-top:14px;font-size:1.1rem;max-width:46ch}
+#liste{margin:26px 0;border-top:1px solid #6f89d6}
+#liste li{border-bottom:1px solid #6f89d6}
+#liste label{display:grid;grid-template-columns:28px 1fr;gap:4px 14px;padding:16px 0;cursor:pointer}
+#liste input{width:24px;height:24px;margin:1px 0 0;accent-color:#17A398}
+#liste strong{font-size:1.1rem;line-height:1.35}
+#liste span{grid-column:2;color:#e4eafa}
+#liste em{font-style:normal;font-weight:600;color:#ffd79a}
+#liste :checked~strong{text-decoration:line-through;text-decoration-thickness:2px}
+.ergebnis .taste{background:#fff;color:var(--kobalt)}
+.ergebnis .fein{color:#d3dcf5;margin-top:14px;max-width:46ch}
+.ganz .wand{animation:ganz .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ganz{40%{transform:scale(1.04) rotate(1.2deg)}}
+
+.wer{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(30px,6vw,100px);padding-block:clamp(60px,11vh,120px)}
+.wer h2{font-size:clamp(1.8rem,3.4vw,3.2rem)}
+.wer p{max-width:54ch}
+.wer p+p{margin-top:16px}
+@media(max-width:760px){
+.check-auftakt,.wer{grid-template-columns:1fr}
+.check-auftakt{padding-top:80px;padding-bottom:18px;gap:12px}
+.check{grid-template-columns:1fr;gap:20px;padding-block:20px 30px}
+.wand{position:static;grid-template-columns:repeat(9,1fr);gap:2px}
+.wand [aria-current]{outline-width:2px}
+.fertig .wand{grid-template-columns:repeat(3,1fr);width:min(100%,300px)}
+.karte{min-height:366px}
+.zaehler{margin-bottom:8px}
+}

@@ -2,7 +2,6 @@ from pathlib import Path
 import hashlib
 import json,html,os,re
 
-STAND = hashlib.sha256((Path(__file__).resolve().parent.parent / "assets/site.css").read_bytes()).hexdigest()[:8]
 T=json.load(open("_quelle/texte.json",encoding="utf-8")); B="https://ay-tea.de"
 NAME=dict(de="Deutsch",tr="Türkçe",en="English",fr="Français",it="Italiano",es="Español",pt="Português")
 PF={x:"/" if x=="de" else f"/{x}/" for x in NAME}; E=html.escape
@@ -19,7 +18,8 @@ def seite(l):
     mail=re.sub(r"\{(\d)\}",lambda m:f'<mark data-i="{m[1]}">{E(t["d_v"][int(m[1])])}</mark>',e("d_mail"))
     felder="".join(f'<div><dt>{E(f)}</dt><dd data-i="{i}">{E(v[0].upper()+v[1:])}</dd></div>' for i,(f,v) in enumerate(zip(t["d_f"],t["d_v"])))
     reihe=lambda w:"".join(f"<span>{E(x)}</span>" for x in w)
-    pak="".join(f'<li class="paket f{i}"><i class="fliese" aria-hidden="true"></i><div><h3>{trenn(e(f"p{i}_h"))}</h3><p>{e(f"p{i}_p")}</p></div><ul><li>{e(f"p{i}_a")}</li><li>{e(f"p{i}_b")}</li></ul></li>' for i in range(1,7))
+    check='<li><a href="/website-check/">Erst selbst prüfen: neun Fragen</a></li>'
+    pak="".join(f'<li class="paket f{i}"><i class="fliese" aria-hidden="true"></i><div><h3>{trenn(e(f"p{i}_h"))}</h3><p>{e(f"p{i}_p")}</p></div><ul><li>{e(f"p{i}_a")}</li><li>{e(f"p{i}_b")}</li>{check if i==7 and l=="de" else ""}</ul></li>' for i in (5,7,6,1,2,3,4))
     st="".join(f'<li><h3>{e(f"st{i}_h")}</h3><p>{e(f"st{i}_p")}</p></li>' for i in (1,2,3))
     fq="".join(f'<details><summary>{e(f"faq{i}_q")}</summary><p>{e(f"faq{i}_a")}</p></details>' for i in range(2,7) if f"faq{i}_q" in t)
     vl="".join(f'<li><a href="https://www.etsy.com/listing/{n}" rel="noopener">{E(s)}<span>Etsy</span></a></li>' for n,s in zip(ETSY,t["s"]))
@@ -48,7 +48,7 @@ def seite(l):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E3FA4'/%3E%3Cpath d='M42 46A19 19 0 1 1 42 18A15 15 0 1 0 42 46Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/archivo-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={STAND}">
+<link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -138,4 +138,12 @@ def seite(l):
 '''
 for l,p in PF.items():
     d="."+p; os.makedirs(d,exist_ok=True); open(d+"index.html","w",encoding="utf-8",newline="\n").write(seite(l))
-open("sitemap.xml","w",encoding="utf-8",newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{B}{p}</loc></url>\n" for p in [*PF.values(),"/demo/","/posteingang/"])+"</urlset>\n")
+open("sitemap.xml","w",encoding="utf-8",newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{B}{p}</loc></url>\n" for p in [*PF.values(),"/website-check/","/demo/","/posteingang/"])+"</urlset>\n")
+
+def marke(m):
+    inhalt = Path("." + m[2]).read_bytes().replace(b"\r\n", b"\n")
+    return f'{m[1]}="{m[2]}?v={hashlib.sha256(inhalt).hexdigest()[:8]}"'
+for d in ["404.html", *(f".{p}index.html" for p in [*PF.values(), "/website-check/", "/demo/", "/posteingang/"])]:
+    alt = Path(d).read_text(encoding="utf-8")
+    neu = re.sub(r'(href|src)="(/[\w/.-]+\.(?:css|js))(?:\?v=\w+)?"', marke, alt)
+    Path(d).write_text(neu, encoding="utf-8", newline="\n")
